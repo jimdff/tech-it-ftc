@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.vision;
+package org.firstinspires.ftc.teamcode.opmodes.test;
 
 import android.util.Size;
 
@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.util.RobotLog;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
+import org.firstinspires.ftc.teamcode.config.HardwareNames;
 import org.firstinspires.ftc.teamcode.vision.yolo.Yolo26Processor;
 import org.firstinspires.ftc.teamcode.vision.yolo.YoloDetection;
 import org.firstinspires.ftc.vision.VisionPortal;
@@ -97,7 +98,7 @@ public class ConceptYolo26 extends LinearOpMode {
         }
 
         VisionPortal portal = new VisionPortal.Builder()
-                .setCamera(hardwareMap.get(WebcamName.class, "Webcam 1"))
+                .setCamera(hardwareMap.get(WebcamName.class, HardwareNames.WEBCAM))
                 .setCameraResolution(new Size(640, 480))
                 .addProcessor(yolo)
                 .build();
